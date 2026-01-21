@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Book Scraper | Oxylabs API</title>
+    <meta name="description"
+        content="Scrape Amazon book data using Oxylabs Web Scraper API. Search, extract, and download book information as CSV.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">
+                    <h1>Amazon Book Scraper</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Form Card -->
+            <section class="card search-card">
+                <h2 class="card-title">
+                    <span class="icon">🔍</span>
+                    Search Parameters
+                </h2>
+
+                <form id="scrapeForm" class="search-form advanced-grid">
+                    <!-- Left Column -->
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="keywords">Keywords</label>
+                            <input type="text" id="keywords" name="field-keywords" placeholder="e.g., romance novels">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="author">Author</label>
+                            <input type="text" id="author" name="field-author" placeholder="e.g., Stephen King">
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" name="field-title" placeholder="e.g., The Shining">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="isbn">ISBN(s)</label>
+                            <input type="text" id="isbn" name="field-isbn" placeholder="e.g., 978-0307743657">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="publisher">Publisher</label>
+                            <input type="text" id="publisher" name="field-publisher" placeholder="e.g., Penguin Books">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject (Category)</label>
+                            <select id="subject" name="node">
+                                <option value="" selected>All Subjects</option>
+                                <option value="1">Arts & Photography</option>
+                                <option value="2">Biographies & Memoirs</option>
+                                <option value="3">Business & Investing</option>
+                                <option value="4">Children's Books</option>
+                                <option value="5">Computers & Technology</option>
+                                <option value="6">Cookbooks, Food & Wine</option>
+                                <option value="48">Crafts, Hobbies & Home</option>
+                                <option value="10">Health, Fitness & Dieting</option>
+                                <option value="9">History</option>
+                                <option value="17">Literature & Fiction</option>
+                                <option value="18">Mystery, Thriller & Suspense</option>
+                                <option value="3377866011">Politics & Social Sciences</option>
+                                <option value="21">Reference</option>
+                                <option value="22">Religion & Spirituality</option>
+                                <option value="25">Science Fiction & Fantasy</option>
+                                <option value="23">Romance</option>
+                                <option value="26">Science & Math</option>
+                                <option value="28">Teen & Young Adult</option>
+                                <option value="27">Travel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="condition">Condition</label>
+                            <select id="condition" name="field-p_n_condition-type">
+                                <option value="" selected>All Conditions</option>
+                                <option value="1294423011">New</option>
+                                <option value="1294425011">Used</option>
+                                <option value="1294422011">Collectible</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="format">Format</label>
+                            <select id="format" name="p_n_feature_browse-bin">
+                                <option value="" selected>All Formats</option>
+                                <option value="2656022011">Paperback</option>
+                                <option value="2656020011">Hardcover</option>
+                                <option value="618073011">Kindle Edition</option>
+                                <option value="1240885011">Audible Audio Edition</option>
+                                <option value="2656019011">Board Book</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="language">Language</label>
+                            <select id="language" name="field-language">
+                                <option value="" selected>All Languages</option>
+                                <option value="English">English</option>
+                                <option value="French">French</option>
+                                <option value="German">German</option>
+                                <option value="Spanish">Spanish</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Publication Date</label>
+                            <div class="pub-date-row">
+                                <select id="pubDateChoice" name="p_46">
+                                    <option value="" selected>All Dates</option>
+                                    <option value="During">During</option>
+                                    <option value="before">Before</option>
+                                    <option value="After">After</option>
+                                </select>
+                                <select id="pubDateMonth" name="p_45">
+                                    <option value="" selected>Month</option>
+                                    <option value="1">Jan</option>
+                                    <option value="2">Feb</option>
+                                    <option value="3">Mar</option>
+                                    <option value="4">Apr</option>
+                                    <option value="5">May</option>
+                                    <option value="6">Jun</option>
+                                    <option value="7">Jul</option>
+                                    <option value="8">Aug</option>
+                                    <option value="9">Sep</option>
+                                    <option value="10">Oct</option>
+                                    <option value="11">Nov</option>
+                                    <option value="12">Dec</option>
+                                </select>
+                                <input type="number" id="pubDateYear" name="p_47" placeholder="Year" min="1900"
+                                    max="2030">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sortBy">Sort Results By</label>
+                            <select id="sortBy" name="sort">
+                                <option value="relevancerank" selected>Featured</option>
+                                <option value="popularity-rank">Bestselling</option>
+                                <option value="price-asc-rank">Price: Low to High</option>
+                                <option value="price-desc-rank">Price: High to Low</option>
+                                <option value="review-rank">Avg. Customer Review</option>
+                                <option value="date-desc-rank">Publication Date</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pages">Pages to Scrape</label>
+                                <input type="number" id="pages" name="pages" min="1" max="20" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="domain">Marketplace</label>
+                                <select id="domain" name="domain">
+                                    <option value="com" selected>amazon.com (US)</option>
+                                    <option value="co.uk">amazon.co.uk (UK)</option>
+                                    <option value="de">amazon.de (Germany)</option>
+                                    <option value="fr">amazon.fr (France)</option>
+                                    <option value="it">amazon.it (Italy)</option>
+                                    <option value="es">amazon.es (Spain)</option>
+                                    <option value="ca">amazon.ca (Canada)</option>
+                                    <option value="in">amazon.in (India)</option>
+                                    <option value="com.au">amazon.com.au (Australia)</option>
+                                    <option value="co.jp">amazon.co.jp (Japan)</option>
+                                    <option value="com.mx">amazon.com.mx (Mexico)</option>
+                                    <option value="com.br">amazon.com.br (Brazil)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+
+
+            <!-- Action Button -->
+            <button type="submit" form="scrapeForm" id="scrapeBtn" class="scrape-btn">
+                <span class="btn-icon">🚀</span>
+                <span class="btn-text">Scrape Books</span>
+            </button>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Scraping Amazon books...</p>
+                <p class="loading-subtitle">This may take a moment depending on the number of pages.</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">❌</div>
+                <h3>Scraping Failed</h3>
+                <p id="errorMessage"></p>
+                <button id="retryBtn" class="retry-btn">Try Again</button>
+            </div>
+
+            <!-- Results Card -->
+            <section id="resultsCard" class="card results-card hidden">
+                <h2 class="card-title">
+                    <span class="icon">📊</span>
+                    Scraping Results
+                </h2>
+
+                <div class="search-url-container">
+                    <span>Source: </span>
+                    <a id="searchUrlLink" href="#" target="_blank" class="search-url-link">View Amazon Search Page ↗</a>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="totalBooks">0</span>
+                        <span class="stat-label">Books Found</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="pagesScraped">0</span>
+                        <span class="stat-label">Pages Scraped</span>
+                    </div>
+                </div>
+
+                <!-- Results Preview Table -->
+                <div class="table-container">
+                    <table class="results-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>ASIN</th>
+                                <th>Title</th>
+
+                                <th>Price</th>
+                                <th>Rating</th>
+                                <th>URL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="downloadBtn" class="download-btn">
+                    <span class="btn-icon">📥</span>
+                    <span class="btn-text">Download CSV</span>
+                </button>
+            </section>
+        </main>
+
+
+
+        <!-- Footer -->
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Amazon Book Scraper</p>
+        </footer>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+
+</html>
