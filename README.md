@@ -19,11 +19,16 @@ A professional web application for searching, scraping, and exporting Amazon boo
     ```
 
 2.  **Configure Credentials**:
-    Open `server.js` and set your Oxylabs Username and Password:
-    ```javascript
-    const OXYLABS_USERNAME = 'your_username';
-    const OXYLABS_PASSWORD = 'your_password';
-    ```
+    *   Duplicate the `.env.example` file and rename it to `.env`:
+        ```bash
+        cp .env.example .env
+        ```
+    *   Open `.env` in a text editor and paste your Oxylabs username and password:
+        ```env
+        OXYLABS_USERNAME=your_username_here
+        OXYLABS_PASSWORD=your_password_here
+        ```
+    *   *Note: This file is ignored by Git, so your secrets remain safe.*
 
 3.  **Start Server**:
     ```bash

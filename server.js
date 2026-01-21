@@ -9,9 +9,12 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
+// Load environment variables
+require('dotenv').config();
+
 // ===== OXYLABS CREDENTIALS =====
-const OXYLABS_USERNAME = 'shamus_3kBbu';
-const OXYLABS_PASSWORD = 'fub36~Nk1=_400_';
+const OXYLABS_USERNAME = process.env.OXYLABS_USERNAME;
+const OXYLABS_PASSWORD = process.env.OXYLABS_PASSWORD;
 // ================================
 
 const OXYLABS_ENDPOINT = 'https://realtime.oxylabs.io/v1/queries';
