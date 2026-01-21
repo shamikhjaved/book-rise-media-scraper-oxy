@@ -11,32 +11,32 @@ A professional web application for searching, scraping, and exporting Amazon boo
 - **CSV Export**: One-click export to `.csv` with Excel compatibility (UTF-8 BOM included).
 - **Responsive UI**: Modern, glassmorphism-inspired design that works on desktop and mobile.
 
-## Setup
+## Setup (Simple Guide)
 
-1.  **Install Dependencies**:
-    ```bash
-    npm install
-    ```
+**Step 1: Install Node.js**
+(If you haven't already). Go to [nodejs.org](https://nodejs.org) and download/install the "LTS" version.
 
-2.  **Configure Credentials**:
-    *   Duplicate the `.env.example` file and rename it to `.env`:
-        ```bash
-        cp .env.example .env
-        ```
-    *   Open `.env` in a text editor and paste your Oxylabs username and password:
-        ```env
-        OXYLABS_USERNAME=your_username_here
-        OXYLABS_PASSWORD=your_password_here
-        ```
-    *   *Note: This file is ignored by Git, so your secrets remain safe.*
+**Step 2: Get the Code**
+Download this project folder to your computer.
 
-3.  **Start Server**:
-    ```bash
-    node server.js
-    ```
+**Step 3: Setup Password**
+1.  Copy the file `.env.example` and rename it to `.env`.
+2.  Open `.env` in a text editor.
+3.  Paste your Oxylabs Username and Password inside. SAVE the file.
 
-4.  **Open Application**:
-    Visit `http://localhost:3000` in your browser.
+**Step 4: Launch!**
+*   **Mac Users**: Double-click the `start.command` file.
+*   **Windows Users**: Double-click `start_windows.bat` (if created) or right-click folder > "Open in Terminal" > type `node server.js`.
+
+The app will automatically open in your browser at `http://localhost:3000`.
+
+---
+**Note for Developers**:
+Standard startup still works:
+```bash
+npm install
+node server.js
+```
 
 ## How It Works
 
