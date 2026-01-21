@@ -15,6 +15,7 @@ require('dotenv').config();
 // ===== OXYLABS CREDENTIALS =====
 const OXYLABS_USERNAME = process.env.OXYLABS_USERNAME;
 const OXYLABS_PASSWORD = process.env.OXYLABS_PASSWORD;
+
 // ================================
 
 const OXYLABS_ENDPOINT = 'https://realtime.oxylabs.io/v1/queries';
@@ -51,7 +52,7 @@ app.post('/scrape', async (req, res) => {
 
             let errorMessage = `Oxylabs API error: ${response.status}`;
             if (response.status === 401) {
-                errorMessage = 'Invalid Oxylabs credentials. Please update server.js with correct username/password.';
+                errorMessage = 'Invalid Oxylabs credentials. Please check your .env file.';
             } else if (response.status === 403) {
                 errorMessage = 'Access forbidden. Your Oxylabs account may not have access to this API.';
             } else if (response.status === 429) {
