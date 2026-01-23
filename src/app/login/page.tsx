@@ -37,26 +37,54 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)',
+      padding: '16px'
+    }}>
+      <div style={{ width: '100%', maxWidth: '420px' }}>
+        <div style={{
+          background: 'rgba(255,255,255,0.05)',
+          backdropFilter: 'blur(20px)',
+          border: '1px solid rgba(255,255,255,0.1)',
+          borderRadius: '24px',
+          padding: '48px',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
+        }}>
           {/* Logo */}
-          <div className="text-center mb-8">
-            <div className="text-5xl mb-4 animate-bounce">📚</div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-indigo-400 to-blue-400 bg-clip-text text-transparent">
+          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+            <div style={{ fontSize: '64px', marginBottom: '20px' }}>📚</div>
+            <h1 style={{
+              fontSize: '32px',
+              fontWeight: 'bold',
+              background: 'linear-gradient(to right, #a78bfa, #818cf8, #60a5fa)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              marginBottom: '12px'
+            }}>
               Amazon Book Scraper
             </h1>
-            <p className="text-slate-400 mt-2 text-sm">
+            <p style={{ color: '#94a3b8', fontSize: '16px' }}>
               Enter password to access the dashboard
             </p>
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
+          <form onSubmit={handleSubmit}>
+            <div style={{ marginBottom: '24px' }}>
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-slate-300 mb-2"
+                style={{
+                  display: 'block',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  color: '#cbd5e1',
+                  marginBottom: '12px'
+                }}
               >
                 Password
               </label>
@@ -65,14 +93,33 @@ export default function LoginPage() {
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  boxSizing: 'border-box'
+                }}
                 placeholder="Enter your password"
                 required
               />
             </div>
 
             {error && (
-              <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm text-center">
+              <div style={{
+                padding: '16px',
+                background: 'rgba(239, 68, 68, 0.1)',
+                border: '1px solid rgba(239, 68, 68, 0.2)',
+                borderRadius: '12px',
+                color: '#f87171',
+                fontSize: '14px',
+                textAlign: 'center',
+                marginBottom: '24px'
+              }}>
                 {error}
               </div>
             )}
@@ -80,17 +127,35 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 px-4 bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 text-white font-semibold rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+              style={{
+                width: '100%',
+                padding: '18px 24px',
+                background: 'linear-gradient(to right, #9333ea, #6366f1, #3b82f6)',
+                color: 'white',
+                fontWeight: '600',
+                fontSize: '16px',
+                borderRadius: '12px',
+                border: 'none',
+                cursor: isLoading ? 'not-allowed' : 'pointer',
+                opacity: isLoading ? 0.5 : 1,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '12px',
+                boxShadow: '0 20px 40px rgba(147, 51, 234, 0.3)',
+                transition: 'all 0.2s',
+                marginTop: '8px'
+              }}
             >
               {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
+                <>
                   <svg
-                    className="animate-spin h-5 w-5"
+                    style={{ width: '20px', height: '20px', animation: 'spin 1s linear infinite' }}
                     viewBox="0 0 24 24"
                     fill="none"
                   >
                     <circle
-                      className="opacity-25"
+                      style={{ opacity: 0.25 }}
                       cx="12"
                       cy="12"
                       r="10"
@@ -98,13 +163,13 @@ export default function LoginPage() {
                       strokeWidth="4"
                     />
                     <path
-                      className="opacity-75"
+                      style={{ opacity: 0.75 }}
                       fill="currentColor"
                       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                     />
                   </svg>
-                  Signing in...
-                </span>
+                  <span>Signing in...</span>
+                </>
               ) : (
                 'Sign In'
               )}
@@ -112,14 +177,14 @@ export default function LoginPage() {
           </form>
 
           {/* Footer */}
-          <div className="mt-8 text-center">
-            <p className="text-slate-500 text-xs">
+          <div style={{ marginTop: '32px', textAlign: 'center' }}>
+            <p style={{ color: '#64748b', fontSize: '14px' }}>
               Developed by{' '}
               <a
                 href="https://github.com/shamikhjaved"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-400 hover:text-purple-300 transition-colors"
+                style={{ color: '#a78bfa', textDecoration: 'none' }}
               >
                 Shamikh
               </a>
@@ -127,6 +192,20 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        input::placeholder {
+          color: #64748b;
+        }
+        input:focus {
+          border-color: rgba(139, 92, 246, 0.5);
+          box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+      `}</style>
     </div>
   );
 }
