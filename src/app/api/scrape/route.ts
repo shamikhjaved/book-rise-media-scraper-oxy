@@ -60,13 +60,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Start the Apify Actor run
-    // Using junglee/amazon-crawler which is a good Amazon scraper
-    const run = await client.actor('junglee/amazon-crawler').start({
-      startUrls: urls.map((url) => ({ url })),
-      maxItems: pages * 50, // Approximate items per page
-      proxyConfiguration: {
-        useApifyProxy: true,
-      },
+    // Using delicious_zebu/amazon-product-data-scraper
+    const run = await client.actor('delicious_zebu/amazon-product-data-scraper').start({
+      Urls: urls,
+      Keywords: params.keywords ? [params.keywords] : [],
     });
 
     return NextResponse.json({
