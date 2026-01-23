@@ -46,11 +46,19 @@ export default function ResultsView({ books, pagesScraped, searchUrl }: ResultsV
     const headers = [
       'asin',
       'title',
+      'url',
       'price',
       'currency',
+      'price_strikethrough',
       'rating',
       'reviews_count',
-      'url',
+      'url_image',
+      'best_seller',
+      'is_prime',
+      'is_sponsored',
+      'is_amazons_choice',
+      'manufacturer',
+      'sales_volume',
     ];
     const csvContent = [
       headers.join(','),
@@ -58,11 +66,19 @@ export default function ResultsView({ books, pagesScraped, searchUrl }: ResultsV
         [
           escapeCSV(book.asin),
           escapeCSV(book.title),
+          escapeCSV(book.url),
           book.price,
           book.currency,
+          book.price_strikethrough || '',
           book.rating,
           book.reviews_count,
-          escapeCSV(book.url),
+          escapeCSV(book.url_image || ''),
+          book.best_seller ? 'Yes' : 'No',
+          book.is_prime ? 'Yes' : 'No',
+          book.is_sponsored ? 'Yes' : 'No',
+          book.is_amazons_choice ? 'Yes' : 'No',
+          escapeCSV(book.manufacturer || ''),
+          escapeCSV(book.sales_volume || ''),
         ].join(',')
       ),
     ].join('\n');
