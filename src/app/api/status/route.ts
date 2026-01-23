@@ -6,131 +6,140 @@ const client = new ApifyClient({
   token: process.env.APIFY_API_TOKEN,
 });
 
-// Extended interface to handle various field names from different scrapers
-interface ApifyItem {
-  // Common identifiers
-  asin?: string;
-  ASIN?: string;
-  productAsin?: string;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function parseApifyItem(item: any): Book | null {
+  // Log first item for debugging (only in development)
+  if (process.env.NODE_ENV === 'development') {
+    console.log('Raw Apify item:', JSON.stringify(item, null, 2));
+  }
 
-  // Title variations
-  title?: string;
-  productTitle?: string;
-  name?: string;
-
-  // Price variations
-  price?: { value?: number; currency?: string } | number | string;
-  productPrice?: number | string;
-  currentPrice?: number | string;
-
-  // Rating variations
-  rating?: number;
-  stars?: number;
-  productRating?: number;
-
-  // Review count variations
-  reviewsCount?: number;
-  reviews_count?: number;
-  numberOfReviews?: number;
-  reviewCount?: number;
-  totalReviews?: number;
-
-  // URL variations
-  url?: string;
-  productUrl?: string;
-  link?: string;
-  detailPageURL?: string;
-
-  // Image variations
-  image?: string;
-  thumbnailImage?: string;
-  imageUrl?: string;
-  productImage?: string;
-
-  // Boolean flags
-  isBestSeller?: boolean;
-  best_seller?: boolean;
-  bestSeller?: boolean;
-  isPrime?: boolean;
-  is_prime?: boolean;
-  prime?: boolean;
-  isSponsored?: boolean;
-  is_sponsored?: boolean;
-  sponsored?: boolean;
-  isAmazonsChoice?: boolean;
-  is_amazons_choice?: boolean;
-  amazonsChoice?: boolean;
-
-  // Other fields
-  brand?: string;
-  manufacturer?: string;
-  salesVolume?: string;
-  sales_volume?: string;
-  originalPrice?: number;
-  price_strikethrough?: number;
-  listPrice?: number | string;
-}
-
-function parseApifyItem(item: ApifyItem): Book | null {
   // Get ASIN from various possible field names
-  const asin = item.asin || item.ASIN || item.productAsin || '';
+  const asin = item.asin || item.ASIN || item.productAsin || item.productId ||
+    item.product_id || item.id || '';
 
   // Get title from various possible field names
-  const title = item.title || item.productTitle || item.name || '';
+  const title = item.title || item.productTitle || item.product_title ||
+    item.name || item.productName || item.product_name || '';
 
-  // Skip if no title (ASIN can be empty for some results)
+  // Skip if no title
   if (!title) return null;
 
   // Handle different price formats
   let price = 0;
   let currency = 'USD';
 
-  const priceValue = item.price || item.productPrice || item.currentPrice;
+  // Try multiple price field names
+  const priceValue = item.price || item.productPrice || item.product_price ||
+    item.currentPrice || item.current_price || item.salePrice || item.sale_price;
 
   if (typeof priceValue === 'object' && priceValue !== null) {
-    price = priceValue.value || 0;
-    currency = priceValue.currency || 'USD';
+    price = priceValue.value || priceValue.amount || 0;
+    currency = priceValue.currency || priceValue.currencyCode || 'USD';
   } else if (typeof priceValue === 'number') {
     price = priceValue;
   } else if (typeof priceValue === 'string') {
-    const priceMatch = priceValue.match(/[\d.]+/);
-    if (priceMatch) price = parseFloat(priceMatch[0]);
+    // Extract numeric value from string like "$19.99" or "19.99 USD"
+    const priceMatch = priceValue.match(/[\d,.]+/);
+    if (priceMatch) {
+      price = parseFloat(priceMatch[0].replace(/,/g, ''));
+    }
+    // Detect currency from string
     if (priceValue.includes('$')) currency = 'USD';
     else if (priceValue.includes('£')) currency = 'GBP';
     else if (priceValue.includes('€')) currency = 'EUR';
     else if (priceValue.includes('₹')) currency = 'INR';
+    else if (priceValue.includes('¥')) currency = 'JPY';
   }
 
-  // Get rating
-  const rating = item.rating || item.stars || item.productRating || 0;
+  // Get rating - try multiple field names
+  let rating = item.rating || item.stars || item.productRating || item.product_rating ||
+    item.averageRating || item.average_rating || item.starRating || item.star_rating || 0;
 
-  // Get review count
-  const reviewsCount = item.reviewsCount || item.reviews_count ||
-    item.numberOfReviews || item.reviewCount || item.totalReviews || 0;
+  // Handle rating as string (e.g., "4.5 out of 5 stars")
+  if (typeof rating === 'string') {
+    const ratingMatch = rating.match(/[\d.]+/);
+    rating = ratingMatch ? parseFloat(ratingMatch[0]) : 0;
+  }
 
-  // Get URL
-  const url = item.url || item.productUrl || item.link || item.detailPageURL || '';
+  // Get review count - try multiple field names
+  let reviewsCount = item.reviewsCount || item.reviews_count || item.reviewCount ||
+    item.review_count || item.numberOfReviews || item.number_of_reviews ||
+    item.totalReviews || item.total_reviews || item.ratingCount || item.rating_count ||
+    item.ratingsCount || item.ratings_count || 0;
 
-  // Get image URL
-  const imageUrl = item.image || item.thumbnailImage || item.imageUrl || item.productImage || '';
+  // Handle review count as string (e.g., "1,234 reviews" or "1234")
+  if (typeof reviewsCount === 'string') {
+    const countMatch = reviewsCount.match(/[\d,]+/);
+    reviewsCount = countMatch ? parseInt(countMatch[0].replace(/,/g, '')) : 0;
+  }
+
+  // Get URL - try multiple field names
+  let url = item.url || item.productUrl || item.product_url || item.link ||
+    item.detailPageURL || item.detail_page_url || item.productLink || item.product_link ||
+    item.amazonUrl || item.amazon_url || '';
+
+  // If URL is relative, make it absolute
+  if (url && !url.startsWith('http')) {
+    url = 'https://www.amazon.com' + (url.startsWith('/') ? '' : '/') + url;
+  }
+
+  // Get image URL - try multiple field names
+  const imageUrl = item.image || item.thumbnailImage || item.thumbnail_image ||
+    item.imageUrl || item.image_url || item.productImage || item.product_image ||
+    item.mainImage || item.main_image ||
+    (Array.isArray(item.images) && item.images.length > 0 ? item.images[0] : '') || '';
+
+  // Get boolean flags with multiple variations
+  const bestSeller = item.isBestSeller || item.is_best_seller || item.bestSeller ||
+    item.best_seller || item.bestseller || false;
+
+  const isPrime = item.isPrime || item.is_prime || item.prime ||
+    item.primeEligible || item.prime_eligible || false;
+
+  const isSponsored = item.isSponsored || item.is_sponsored || item.sponsored || false;
+
+  const isAmazonsChoice = item.isAmazonsChoice || item.is_amazons_choice ||
+    item.amazonsChoice || item.amazons_choice || item.amazonChoice || item.amazon_choice || false;
+
+  // Get manufacturer/brand
+  const manufacturer = item.brand || item.manufacturer || item.seller ||
+    item.brandName || item.brand_name || '';
+
+  // Get sales volume
+  const salesVolume = item.salesVolume || item.sales_volume || item.boughtCount ||
+    item.bought_count || item.soldCount || item.sold_count || '';
+
+  // Get original/strikethrough price
+  let priceStrikethrough = 0;
+  const origPrice = item.originalPrice || item.original_price || item.listPrice ||
+    item.list_price || item.mrp || item.wasPrice || item.was_price ||
+    item.priceStrikethrough || item.price_strikethrough;
+
+  if (typeof origPrice === 'number') {
+    priceStrikethrough = origPrice;
+  } else if (typeof origPrice === 'string') {
+    const priceMatch = origPrice.match(/[\d,.]+/);
+    if (priceMatch) {
+      priceStrikethrough = parseFloat(priceMatch[0].replace(/,/g, ''));
+    }
+  }
 
   return {
     asin,
     title,
     price,
     currency,
-    rating: typeof rating === 'number' ? rating : parseFloat(rating) || 0,
-    reviews_count: typeof reviewsCount === 'number' ? reviewsCount : parseInt(reviewsCount) || 0,
+    rating: typeof rating === 'number' ? rating : 0,
+    reviews_count: typeof reviewsCount === 'number' ? reviewsCount : 0,
     url,
     url_image: imageUrl,
-    best_seller: item.isBestSeller || item.best_seller || item.bestSeller || false,
-    is_prime: item.isPrime || item.is_prime || item.prime || false,
-    is_sponsored: item.isSponsored || item.is_sponsored || item.sponsored || false,
-    is_amazons_choice: item.isAmazonsChoice || item.is_amazons_choice || item.amazonsChoice || false,
-    manufacturer: item.brand || item.manufacturer || '',
-    sales_volume: item.salesVolume || item.sales_volume || '',
-    price_strikethrough: item.originalPrice || item.price_strikethrough ||
-      (typeof item.listPrice === 'number' ? item.listPrice : 0),
+    best_seller: Boolean(bestSeller),
+    is_prime: Boolean(isPrime),
+    is_sponsored: Boolean(isSponsored),
+    is_amazons_choice: Boolean(isAmazonsChoice),
+    manufacturer: String(manufacturer || ''),
+    sales_volume: String(salesVolume || ''),
+    price_strikethrough: priceStrikethrough,
   };
 }
 
@@ -164,6 +173,8 @@ export async function GET(request: NextRequest) {
       books?: Book[];
       totalBooks?: number;
       error?: string;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      rawSample?: any;
     } = {
       status: run.status,
     };
@@ -200,7 +211,17 @@ export async function GET(request: NextRequest) {
     // If succeeded, fetch results from dataset
     if (run.status === 'SUCCEEDED') {
       const dataset = await client.dataset(run.defaultDatasetId).listItems();
-      const items = dataset.items as ApifyItem[];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const items = dataset.items as any[];
+
+      // Log first raw item to help debug field names
+      if (items.length > 0) {
+        console.log('=== FIRST RAW ITEM FROM APIFY ===');
+        console.log(JSON.stringify(items[0], null, 2));
+        console.log('=================================');
+        // Include raw sample in response for debugging
+        response.rawSample = items[0];
+      }
 
       const books: Book[] = [];
       const seenAsins = new Set<string>();
