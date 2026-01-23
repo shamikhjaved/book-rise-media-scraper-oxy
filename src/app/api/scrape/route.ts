@@ -78,10 +78,10 @@ export async function POST(request: NextRequest) {
     console.log('Pages requested:', pages);
 
     // Start the Apify Actor run
-    // Pass the URL and the number of pages to scrape
+    // Only send Urls and maxCrawlPages - these are the only parameters the actor needs
     const run = await client.actor('delicious_zebu/amazon-product-data-scraper').start({
       Urls: [searchUrl],
-      pages: pages, // Tell the actor how many pages to scrape
+      maxCrawlPages: pages,
     });
 
     return NextResponse.json({

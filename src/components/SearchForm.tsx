@@ -33,81 +33,175 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
     onSubmit(params);
   };
 
-  const inputClass = "w-full h-14 px-5 bg-slate-800/60 border border-slate-600/80 rounded-xl text-white text-base placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 focus:bg-slate-800/80 transition-all duration-200";
-  const selectClass = "w-full h-14 px-5 bg-slate-800/60 border border-slate-600/80 rounded-xl text-white text-base focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 focus:bg-slate-800/80 transition-all duration-200 appearance-none cursor-pointer";
-  const labelClass = "block text-sm font-medium text-slate-300 mb-3";
-
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-10 lg:p-12 shadow-2xl">
+    <div style={{
+      background: 'rgba(255,255,255,0.05)',
+      borderRadius: '24px',
+      padding: '48px',
+      border: '1px solid rgba(255,255,255,0.1)',
+      backdropFilter: 'blur(20px)'
+    }}>
       {/* Section Header */}
-      <div className="mb-10">
-        <h2 className="text-2xl font-semibold text-white flex items-center gap-4">
-          <span className="text-3xl">🔍</span>
+      <div style={{ marginBottom: '40px' }}>
+        <h2 style={{
+          fontSize: '28px',
+          fontWeight: '600',
+          color: 'white',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '16px'
+        }}>
+          <span style={{ fontSize: '36px' }}>🔍</span>
           Search Parameters
         </h2>
-        <p className="text-slate-400 mt-2 ml-12">Enter at least one search term to find books</p>
+        <p style={{ color: '#94a3b8', marginTop: '8px', marginLeft: '52px' }}>
+          Enter at least one search term to find books
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-10">
-        {/* Primary Search Fields */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Search Terms</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+      <form onSubmit={handleSubmit}>
+        {/* Search Terms Section */}
+        <div style={{ marginBottom: '40px' }}>
+          <h3 style={{
+            fontSize: '12px',
+            fontWeight: '600',
+            color: '#94a3b8',
+            textTransform: 'uppercase',
+            letterSpacing: '0.1em',
+            marginBottom: '20px'
+          }}>
+            Search Terms
+          </h3>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: '24px'
+          }}>
             <div>
-              <label className={labelClass}>Keywords</label>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Keywords
+              </label>
               <input
                 type="text"
                 name="keywords"
                 placeholder="romance novels, thriller..."
-                className={inputClass}
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none'
+                }}
               />
             </div>
 
             <div>
-              <label className={labelClass}>Author</label>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Author
+              </label>
               <input
                 type="text"
                 name="author"
                 placeholder="Stephen King, J.K. Rowling..."
-                className={inputClass}
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none'
+                }}
               />
             </div>
 
             <div>
-              <label className={labelClass}>Title</label>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Title
+              </label>
               <input
                 type="text"
                 name="title"
                 placeholder="The Shining, Harry Potter..."
-                className={inputClass}
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none'
+                }}
               />
             </div>
 
             <div>
-              <label className={labelClass}>ISBN</label>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                ISBN
+              </label>
               <input
                 type="text"
                 name="isbn"
                 placeholder="978-0307743657"
-                className={inputClass}
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none'
+                }}
               />
             </div>
 
             <div>
-              <label className={labelClass}>Publisher</label>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Publisher
+              </label>
               <input
                 type="text"
                 name="publisher"
                 placeholder="Penguin Books, HarperCollins..."
-                className={inputClass}
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none'
+                }}
               />
             </div>
 
             <div>
-              <label className={labelClass}>Subject / Category</label>
-              <select name="category" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Subject / Category
+              </label>
+              <select
+                name="category"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(BOOK_CATEGORIES).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
@@ -117,17 +211,45 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-slate-700/50"></div>
+        <div style={{ borderTop: '1px solid rgba(71,85,105,0.5)', marginBottom: '40px' }}></div>
 
-        {/* Filter Options */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Filters</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+        {/* Filters Section */}
+        <div style={{ marginBottom: '40px' }}>
+          <h3 style={{
+            fontSize: '12px',
+            fontWeight: '600',
+            color: '#94a3b8',
+            textTransform: 'uppercase',
+            letterSpacing: '0.1em',
+            marginBottom: '20px'
+          }}>
+            Filters
+          </h3>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: '24px'
+          }}>
             <div>
-              <label className={labelClass}>Condition</label>
-              <select name="condition" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Condition
+              </label>
+              <select
+                name="condition"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(BOOK_CONDITIONS).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
@@ -135,10 +257,25 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
             </div>
 
             <div>
-              <label className={labelClass}>Format</label>
-              <select name="format" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Format
+              </label>
+              <select
+                name="format"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(BOOK_FORMATS).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
@@ -146,10 +283,25 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
             </div>
 
             <div>
-              <label className={labelClass}>Language</label>
-              <select name="language" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Language
+              </label>
+              <select
+                name="language"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(BOOK_LANGUAGES).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
@@ -157,10 +309,25 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
             </div>
 
             <div>
-              <label className={labelClass}>Sort By</label>
-              <select name="sortBy" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Sort By
+              </label>
+              <select
+                name="sortBy"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(SORT_OPTIONS).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
@@ -169,70 +336,165 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
           </div>
         </div>
 
-        {/* Publication Date */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Publication Date (Optional)</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
+        {/* Publication Date Section */}
+        <div style={{ marginBottom: '40px' }}>
+          <h3 style={{
+            fontSize: '12px',
+            fontWeight: '600',
+            color: '#94a3b8',
+            textTransform: 'uppercase',
+            letterSpacing: '0.1em',
+            marginBottom: '20px'
+          }}>
+            Publication Date (Optional)
+          </h3>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: '24px',
+            maxWidth: '600px'
+          }}>
             <div>
-              <label className={labelClass}>Date Type</label>
-              <select name="pubDateChoice" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Date Type
+              </label>
+              <select
+                name="pubDateChoice"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(PUB_DATE_OPTIONS).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className={labelClass}>Month</label>
-              <select name="pubDateMonth" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Month
+              </label>
+              <select
+                name="pubDateMonth"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(MONTHS).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className={labelClass}>Year</label>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Year
+              </label>
               <input
                 type="number"
                 name="pubDateYear"
                 placeholder="2024"
                 min="1900"
                 max="2030"
-                className={inputClass}
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none'
+                }}
               />
             </div>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="border-t border-slate-700/50"></div>
+        <div style={{ borderTop: '1px solid rgba(71,85,105,0.5)', marginBottom: '40px' }}></div>
 
-        {/* Scraping Options */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Scraping Options</h3>
-          <div className="grid md:grid-cols-2 gap-x-8 gap-y-6 max-w-2xl">
+        {/* Scraping Options Section */}
+        <div style={{ marginBottom: '40px' }}>
+          <h3 style={{
+            fontSize: '12px',
+            fontWeight: '600',
+            color: '#94a3b8',
+            textTransform: 'uppercase',
+            letterSpacing: '0.1em',
+            marginBottom: '20px'
+          }}>
+            Scraping Options
+          </h3>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: '24px',
+            maxWidth: '600px'
+          }}>
             <div>
-              <label className={labelClass}>Pages to Scrape</label>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Pages to Scrape
+              </label>
               <input
                 type="number"
                 name="pages"
                 min="1"
                 max="200"
                 defaultValue="1"
-                className={inputClass}
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none'
+                }}
               />
-              <p className="text-sm text-slate-500 mt-3">
+              <p style={{ fontSize: '14px', color: '#64748b', marginTop: '12px' }}>
                 Each page has ~16-20 books. Maximum: 200 pages.
               </p>
             </div>
             <div>
-              <label className={labelClass}>Amazon Marketplace</label>
-              <select name="domain" className={selectClass}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#cbd5e1', marginBottom: '12px' }}>
+                Amazon Marketplace
+              </label>
+              <select
+                name="domain"
+                style={{
+                  width: '100%',
+                  padding: '16px 20px',
+                  background: 'rgba(30,41,59,0.6)',
+                  border: '1px solid rgba(71,85,105,0.8)',
+                  borderRadius: '12px',
+                  color: 'white',
+                  fontSize: '16px',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
                 {Object.entries(AMAZON_DOMAINS).map(([value, label]) => (
-                  <option key={value} value={value} className="bg-slate-800">
+                  <option key={value} value={value} style={{ background: '#1e293b' }}>
                     {label}
                   </option>
                 ))}
@@ -242,29 +504,62 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
         </div>
 
         {/* Submit Button */}
-        <div className="pt-6">
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full h-16 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-semibold rounded-2xl hover:from-purple-500 hover:via-indigo-500 hover:to-blue-500 focus:outline-none focus:ring-4 focus:ring-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-4 text-lg shadow-xl shadow-purple-900/30"
-          >
-            {isLoading ? (
-              <>
-                <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24" fill="none">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                </svg>
-                <span>Scraping in progress...</span>
-              </>
-            ) : (
-              <>
-                <span className="text-2xl">🚀</span>
-                <span>Start Scraping</span>
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          type="submit"
+          disabled={isLoading}
+          style={{
+            width: '100%',
+            padding: '20px 32px',
+            background: 'linear-gradient(to right, #9333ea, #6366f1, #3b82f6)',
+            color: 'white',
+            fontWeight: '600',
+            fontSize: '18px',
+            borderRadius: '16px',
+            border: 'none',
+            cursor: isLoading ? 'not-allowed' : 'pointer',
+            opacity: isLoading ? 0.5 : 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '16px',
+            boxShadow: '0 20px 40px rgba(147, 51, 234, 0.3)',
+            transition: 'all 0.2s'
+          }}
+        >
+          {isLoading ? (
+            <>
+              <svg style={{ width: '24px', height: '24px', animation: 'spin 1s linear infinite' }} viewBox="0 0 24 24" fill="none">
+                <circle style={{ opacity: 0.25 }} cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path style={{ opacity: 0.75 }} fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              </svg>
+              <span>Scraping in progress...</span>
+            </>
+          ) : (
+            <>
+              <span style={{ fontSize: '24px' }}>🚀</span>
+              <span>Start Scraping</span>
+            </>
+          )}
+        </button>
       </form>
+
+      <style jsx>{`
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        input::placeholder, select::placeholder {
+          color: #64748b;
+        }
+        input:focus, select:focus {
+          border-color: rgba(139, 92, 246, 0.5);
+          box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+        button:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 24px 48px rgba(147, 51, 234, 0.4);
+        }
+      `}</style>
     </div>
   );
 }

@@ -12,46 +12,81 @@ export default function LoadingState({
   onAbort,
 }: LoadingStateProps) {
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-12 shadow-xl">
-      <div className="flex flex-col items-center justify-center space-y-8">
-        {/* Single Spinner */}
-        <div className="relative">
-          <div className="w-24 h-24 border-4 border-slate-700 border-t-purple-500 rounded-full animate-spin" />
-        </div>
+    <div style={{
+      background: 'rgba(255,255,255,0.05)',
+      backdropFilter: 'blur(20px)',
+      border: '1px solid rgba(255,255,255,0.1)',
+      borderRadius: '16px',
+      padding: '48px'
+    }}>
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '32px'
+      }}>
+        {/* Spinner */}
+        <div style={{
+          width: '96px',
+          height: '96px',
+          border: '4px solid #334155',
+          borderTopColor: '#a855f7',
+          borderRadius: '50%',
+          animation: 'spin 1s linear infinite'
+        }} />
 
         {/* Status Message */}
-        <div className="text-center">
-          <h3 className="text-2xl font-semibold text-white mb-2">Scraping in Progress</h3>
-          <p className="text-slate-400 text-lg">
+        <div style={{ textAlign: 'center' }}>
+          <h3 style={{ fontSize: '24px', fontWeight: '600', color: 'white', marginBottom: '8px' }}>
+            Scraping in Progress
+          </h3>
+          <p style={{ color: '#94a3b8', fontSize: '18px' }}>
             Fetching book data from Amazon...
           </p>
         </div>
 
         {/* Real-time Book Count */}
-        <div className="bg-slate-800/50 rounded-2xl px-12 py-8 border border-slate-700">
-          <div className="text-center">
-            <div className="text-5xl font-bold text-green-400 mb-2">
+        <div style={{
+          background: 'rgba(30,41,59,0.5)',
+          borderRadius: '16px',
+          padding: '32px 48px',
+          border: '1px solid #334155'
+        }}>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: '48px', fontWeight: 'bold', color: '#4ade80', marginBottom: '8px' }}>
               {itemCount.toLocaleString()}
             </div>
-            <div className="text-slate-400 text-lg">Books Found</div>
+            <div style={{ color: '#94a3b8', fontSize: '18px' }}>Books Found</div>
           </div>
         </div>
 
         {/* Search URL Display */}
         {searchUrl && (
-          <div className="w-full max-w-3xl">
-            <p className="text-sm text-slate-500 mb-3">Amazon Search URL:</p>
-            <div className="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
+          <div style={{ width: '100%', maxWidth: '768px' }}>
+            <p style={{ fontSize: '14px', color: '#64748b', marginBottom: '12px' }}>Source URL:</p>
+            <div style={{
+              background: 'rgba(30,41,59,0.3)',
+              borderRadius: '12px',
+              padding: '16px',
+              border: '1px solid rgba(51,65,85,0.5)'
+            }}>
               <a
                 href={searchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-blue-400 hover:text-blue-300 break-all transition-colors leading-relaxed"
+                style={{
+                  fontSize: '14px',
+                  color: '#60a5fa',
+                  wordBreak: 'break-all',
+                  lineHeight: '1.6',
+                  textDecoration: 'none'
+                }}
               >
                 {searchUrl}
               </a>
             </div>
-            <p className="text-xs text-slate-600 mt-3 text-center">
+            <p style={{ fontSize: '12px', color: '#475569', marginTop: '12px', textAlign: 'center' }}>
               Click the URL to verify it matches your search criteria
             </p>
           </div>
@@ -61,12 +96,28 @@ export default function LoadingState({
         {onAbort && (
           <button
             onClick={onAbort}
-            className="px-8 py-4 bg-red-500/20 hover:bg-red-500/30 border border-red-500/50 text-red-400 font-semibold rounded-xl transition-all hover:scale-105"
+            style={{
+              padding: '16px 32px',
+              background: 'rgba(239, 68, 68, 0.2)',
+              border: '1px solid rgba(239, 68, 68, 0.5)',
+              color: '#f87171',
+              fontWeight: '600',
+              borderRadius: '12px',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
           >
             Stop Scraping
           </button>
         )}
       </div>
+
+      <style jsx>{`
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
     </div>
   );
 }

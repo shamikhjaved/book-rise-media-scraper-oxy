@@ -7,14 +7,37 @@ interface ErrorStateProps {
 
 export default function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <div className="bg-red-500/5 border border-red-500/20 rounded-2xl p-8 shadow-xl text-center">
-      <div className="flex flex-col items-center justify-center space-y-4">
-        <div className="text-5xl">❌</div>
-        <h3 className="text-xl font-semibold text-red-400">Scraping Failed</h3>
-        <p className="text-slate-300 max-w-md">{message}</p>
+    <div style={{
+      background: 'rgba(239, 68, 68, 0.05)',
+      border: '1px solid rgba(239, 68, 68, 0.2)',
+      borderRadius: '16px',
+      padding: '48px',
+      textAlign: 'center'
+    }}>
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '16px'
+      }}>
+        <div style={{ fontSize: '60px' }}>❌</div>
+        <h3 style={{ fontSize: '24px', fontWeight: '600', color: '#f87171' }}>
+          Scraping Failed
+        </h3>
+        <p style={{ color: '#cbd5e1', maxWidth: '400px' }}>{message}</p>
         <button
           onClick={onRetry}
-          className="px-6 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-medium rounded-lg transition-all"
+          style={{
+            padding: '12px 24px',
+            background: '#1e293b',
+            border: '1px solid #475569',
+            color: 'white',
+            fontWeight: '500',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            transition: 'all 0.2s'
+          }}
         >
           Try Again
         </button>
