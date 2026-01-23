@@ -7,7 +7,7 @@ const client = new ApifyClient({
 });
 
 // Build Amazon search URL based on parameters (exactly like original scraper)
-function buildAmazonSearchUrl(params: ScrapeParams, page: number = 1): string {
+function buildAmazonSearchUrl(params: ScrapeParams): string {
   const domain = params.domain || 'com';
   const baseUrl = `https://www.amazon.${domain}/s?`;
 
@@ -46,11 +46,6 @@ function buildAmazonSearchUrl(params: ScrapeParams, page: number = 1): string {
     urlParams.append(pubDateParam, dateValue);
   }
 
-  // Page number
-  if (page > 1) {
-    urlParams.append('page', page.toString());
-  }
-
   return baseUrl + urlParams.toString();
 }
 
@@ -75,27 +70,26 @@ export async function POST(request: NextRequest) {
 
     const pages = Math.min(Math.max(params.pages || 1, 1), 200);
 
-    // Build array of URLs to scrape (one per page)
-    const urls: string[] = [];
-    for (let page = 1; page <= pages; page++) {
-      urls.push(buildAmazonSearchUrl(params, page));
-    }
+    // Build the search URL (single URL, actor handles pagination)
+    const searchUrl = buildAmazonSearchUrl(params);
 
-    // Log the URLs for debugging
-    console.log('Scraping URLs:', urls);
+    // Log for debugging
+    console.log('Scraping URL:', searchUrl);
+    console.log('Pages requested:', pages);
 
     // Start the Apify Actor run
-    // IMPORTANT: Only send Urls, NOT Keywords - we want exact URL scraping
+    // Pass the URL and the number of pages to scrape
     const run = await client.actor('delicious_zebu/amazon-product-data-scraper').start({
-      Urls: urls,
+      Urls: [searchUrl],
+      pages: pages, // Tell the actor how many pages to scrape
     });
 
     return NextResponse.json({
       runId: run.id,
       status: 'RUNNING',
       message: `Scraping started for ${pages} page(s)`,
-      searchUrl: urls[0], // Return the first URL so frontend can display it
-      totalUrls: urls.length,
+      searchUrl: searchUrl,
+      pagesRequested: pages,
     });
   } catch (error) {
     console.error('Scrape API error:', error);

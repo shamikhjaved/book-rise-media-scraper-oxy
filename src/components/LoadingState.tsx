@@ -1,84 +1,71 @@
 'use client';
 
 interface LoadingStateProps {
-  progress?: number;
   itemCount?: number;
   searchUrl?: string;
+  onAbort?: () => void;
 }
 
 export default function LoadingState({
-  progress = 0,
   itemCount = 0,
   searchUrl,
+  onAbort,
 }: LoadingStateProps) {
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-xl">
-      <div className="flex flex-col items-center justify-center space-y-6">
-        {/* Spinner */}
+    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-12 shadow-xl">
+      <div className="flex flex-col items-center justify-center space-y-8">
+        {/* Single Spinner */}
         <div className="relative">
-          <div className="w-20 h-20 border-4 border-slate-600 border-t-purple-500 rounded-full animate-spin" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-lg font-bold text-purple-400">
-              {progress}%
-            </span>
-          </div>
+          <div className="w-24 h-24 border-4 border-slate-700 border-t-purple-500 rounded-full animate-spin" />
         </div>
 
         {/* Status Message */}
-        <div className="text-center space-y-2">
-          <p className="text-xl text-white font-semibold">Scraping in Progress</p>
-          <p className="text-slate-400">
-            Please wait while we fetch your book data from Amazon...
+        <div className="text-center">
+          <h3 className="text-2xl font-semibold text-white mb-2">Scraping in Progress</h3>
+          <p className="text-slate-400 text-lg">
+            Fetching book data from Amazon...
           </p>
         </div>
 
-        {/* Real-time Stats */}
-        <div className="flex gap-8 mt-4">
+        {/* Real-time Book Count */}
+        <div className="bg-slate-800/50 rounded-2xl px-12 py-8 border border-slate-700">
           <div className="text-center">
-            <div className="text-3xl font-bold text-green-400">
+            <div className="text-5xl font-bold text-green-400 mb-2">
               {itemCount.toLocaleString()}
             </div>
-            <div className="text-sm text-slate-400">Books Found</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-purple-400">
-              {progress}%
-            </div>
-            <div className="text-sm text-slate-400">Progress</div>
-          </div>
-        </div>
-
-        {/* Progress Bar */}
-        <div className="w-full max-w-lg">
-          <div className="h-3 bg-slate-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 transition-all duration-500 ease-out"
-              style={{ width: `${Math.max(progress, 5)}%` }}
-            />
+            <div className="text-slate-400 text-lg">Books Found</div>
           </div>
         </div>
 
         {/* Search URL Display */}
         {searchUrl && (
-          <div className="w-full max-w-2xl mt-4">
-            <p className="text-xs text-slate-500 mb-2 text-center">Amazon Search URL:</p>
-            <div className="bg-slate-800/50 rounded-lg p-3 border border-slate-700">
+          <div className="w-full max-w-3xl">
+            <p className="text-sm text-slate-500 mb-3">Amazon Search URL:</p>
+            <div className="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
               <a
                 href={searchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-blue-400 hover:text-blue-300 break-all transition-colors"
+                className="text-sm text-blue-400 hover:text-blue-300 break-all transition-colors leading-relaxed"
               >
                 {searchUrl}
               </a>
             </div>
+            <p className="text-xs text-slate-600 mt-3 text-center">
+              Click the URL to verify it matches your search criteria
+            </p>
           </div>
         )}
 
-        {/* Tip */}
-        <p className="text-xs text-slate-500 mt-4">
-          Tip: You can open the URL above to verify the search results match your criteria.
-        </p>
+        {/* Abort Button */}
+        {onAbort && (
+          <button
+            onClick={onAbort}
+            className="px-8 py-4 bg-red-500/20 hover:bg-red-500/30 border border-red-500/50 text-red-400 font-semibold rounded-xl transition-all hover:scale-105"
+          >
+            Stop Scraping
+          </button>
+        )}
       </div>
     </div>
   );

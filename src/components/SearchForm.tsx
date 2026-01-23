@@ -33,192 +33,220 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
     onSubmit(params);
   };
 
-  const inputClass = "w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all";
-  const selectClass = "w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all appearance-none cursor-pointer";
-  const labelClass = "block text-sm font-medium text-slate-300 mb-2";
+  const inputClass = "w-full h-14 px-5 bg-slate-800/60 border border-slate-600/80 rounded-xl text-white text-base placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 focus:bg-slate-800/80 transition-all duration-200";
+  const selectClass = "w-full h-14 px-5 bg-slate-800/60 border border-slate-600/80 rounded-xl text-white text-base focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 focus:bg-slate-800/80 transition-all duration-200 appearance-none cursor-pointer";
+  const labelClass = "block text-sm font-medium text-slate-300 mb-3";
 
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-xl">
-      <h2 className="text-xl font-semibold text-white flex items-center gap-3 mb-8">
-        <span className="text-2xl">🔍</span>
-        Search Parameters
-      </h2>
+    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-10 lg:p-12 shadow-2xl">
+      {/* Section Header */}
+      <div className="mb-10">
+        <h2 className="text-2xl font-semibold text-white flex items-center gap-4">
+          <span className="text-3xl">🔍</span>
+          Search Parameters
+        </h2>
+        <p className="text-slate-400 mt-2 ml-12">Enter at least one search term to find books</p>
+      </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
-        {/* Text Search Fields */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div>
-            <label className={labelClass}>Keywords *</label>
-            <input
-              type="text"
-              name="keywords"
-              placeholder="e.g., romance novels"
-              className={inputClass}
-            />
-          </div>
+      <form onSubmit={handleSubmit} className="space-y-10">
+        {/* Primary Search Fields */}
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Search Terms</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+            <div>
+              <label className={labelClass}>Keywords</label>
+              <input
+                type="text"
+                name="keywords"
+                placeholder="romance novels, thriller..."
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label className={labelClass}>Author</label>
-            <input
-              type="text"
-              name="author"
-              placeholder="e.g., Stephen King"
-              className={inputClass}
-            />
-          </div>
+            <div>
+              <label className={labelClass}>Author</label>
+              <input
+                type="text"
+                name="author"
+                placeholder="Stephen King, J.K. Rowling..."
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label className={labelClass}>Title</label>
-            <input
-              type="text"
-              name="title"
-              placeholder="e.g., The Shining"
-              className={inputClass}
-            />
-          </div>
+            <div>
+              <label className={labelClass}>Title</label>
+              <input
+                type="text"
+                name="title"
+                placeholder="The Shining, Harry Potter..."
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label className={labelClass}>ISBN(s)</label>
-            <input
-              type="text"
-              name="isbn"
-              placeholder="e.g., 978-0307743657"
-              className={inputClass}
-            />
-          </div>
+            <div>
+              <label className={labelClass}>ISBN</label>
+              <input
+                type="text"
+                name="isbn"
+                placeholder="978-0307743657"
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label className={labelClass}>Publisher</label>
-            <input
-              type="text"
-              name="publisher"
-              placeholder="e.g., Penguin Books"
-              className={inputClass}
-            />
-          </div>
+            <div>
+              <label className={labelClass}>Publisher</label>
+              <input
+                type="text"
+                name="publisher"
+                placeholder="Penguin Books, HarperCollins..."
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label className={labelClass}>Subject (Category)</label>
-            <select name="category" className={selectClass}>
-              {Object.entries(BOOK_CATEGORIES).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
+            <div>
+              <label className={labelClass}>Subject / Category</label>
+              <select name="category" className={selectClass}>
+                {Object.entries(BOOK_CATEGORIES).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
-        {/* Filter Fields */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div>
-            <label className={labelClass}>Condition</label>
-            <select name="condition" className={selectClass}>
-              {Object.entries(BOOK_CONDITIONS).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* Divider */}
+        <div className="border-t border-slate-700/50"></div>
 
-          <div>
-            <label className={labelClass}>Format</label>
-            <select name="format" className={selectClass}>
-              {Object.entries(BOOK_FORMATS).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* Filter Options */}
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Filters</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+            <div>
+              <label className={labelClass}>Condition</label>
+              <select name="condition" className={selectClass}>
+                {Object.entries(BOOK_CONDITIONS).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div>
-            <label className={labelClass}>Language</label>
-            <select name="language" className={selectClass}>
-              {Object.entries(BOOK_LANGUAGES).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
+            <div>
+              <label className={labelClass}>Format</label>
+              <select name="format" className={selectClass}>
+                {Object.entries(BOOK_FORMATS).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div>
-            <label className={labelClass}>Sort Results By</label>
-            <select name="sortBy" className={selectClass}>
-              {Object.entries(SORT_OPTIONS).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
+            <div>
+              <label className={labelClass}>Language</label>
+              <select name="language" className={selectClass}>
+                {Object.entries(BOOK_LANGUAGES).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className={labelClass}>Sort By</label>
+              <select name="sortBy" className={selectClass}>
+                {Object.entries(SORT_OPTIONS).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
         {/* Publication Date */}
-        <div>
-          <label className={labelClass}>Publication Date (Optional)</label>
-          <div className="grid grid-cols-3 gap-4 max-w-lg">
-            <select name="pubDateChoice" className={selectClass}>
-              {Object.entries(PUB_DATE_OPTIONS).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
-            <select name="pubDateMonth" className={selectClass}>
-              {Object.entries(MONTHS).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
-            <input
-              type="number"
-              name="pubDateYear"
-              placeholder="Year"
-              min="1900"
-              max="2030"
-              className={inputClass}
-            />
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Publication Date (Optional)</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
+            <div>
+              <label className={labelClass}>Date Type</label>
+              <select name="pubDateChoice" className={selectClass}>
+                {Object.entries(PUB_DATE_OPTIONS).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className={labelClass}>Month</label>
+              <select name="pubDateMonth" className={selectClass}>
+                {Object.entries(MONTHS).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className={labelClass}>Year</label>
+              <input
+                type="number"
+                name="pubDateYear"
+                placeholder="2024"
+                min="1900"
+                max="2030"
+                className={inputClass}
+              />
+            </div>
           </div>
         </div>
 
+        {/* Divider */}
+        <div className="border-t border-slate-700/50"></div>
+
         {/* Scraping Options */}
-        <div className="grid md:grid-cols-2 gap-6 max-w-lg">
-          <div>
-            <label className={labelClass}>Pages to Scrape</label>
-            <input
-              type="number"
-              name="pages"
-              min="1"
-              max="200"
-              defaultValue="1"
-              className={inputClass}
-            />
-            <p className="text-xs text-slate-500 mt-2">
-              Each page contains ~16-20 books. Max: 200 pages.
-            </p>
-          </div>
-          <div>
-            <label className={labelClass}>Amazon Marketplace</label>
-            <select name="domain" className={selectClass}>
-              {Object.entries(AMAZON_DOMAINS).map(([value, label]) => (
-                <option key={value} value={value} className="bg-slate-800">
-                  {label}
-                </option>
-              ))}
-            </select>
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-5">Scraping Options</h3>
+          <div className="grid md:grid-cols-2 gap-x-8 gap-y-6 max-w-2xl">
+            <div>
+              <label className={labelClass}>Pages to Scrape</label>
+              <input
+                type="number"
+                name="pages"
+                min="1"
+                max="200"
+                defaultValue="1"
+                className={inputClass}
+              />
+              <p className="text-sm text-slate-500 mt-3">
+                Each page has ~16-20 books. Maximum: 200 pages.
+              </p>
+            </div>
+            <div>
+              <label className={labelClass}>Amazon Marketplace</label>
+              <select name="domain" className={selectClass}>
+                {Object.entries(AMAZON_DOMAINS).map(([value, label]) => (
+                  <option key={value} value={value} className="bg-slate-800">
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
         {/* Submit Button */}
-        <div className="pt-4">
+        <div className="pt-6">
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-5 px-6 bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 text-white font-bold rounded-xl hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-3 text-xl shadow-lg shadow-purple-500/25"
+            className="w-full h-16 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-semibold rounded-2xl hover:from-purple-500 hover:via-indigo-500 hover:to-blue-500 focus:outline-none focus:ring-4 focus:ring-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-4 text-lg shadow-xl shadow-purple-900/30"
           >
             {isLoading ? (
               <>
@@ -231,7 +259,7 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
             ) : (
               <>
                 <span className="text-2xl">🚀</span>
-                <span>Scrape Books</span>
+                <span>Start Scraping</span>
               </>
             )}
           </button>
