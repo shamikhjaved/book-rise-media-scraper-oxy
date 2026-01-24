@@ -10,18 +10,6 @@ interface ResultsViewProps {
   searchUrl?: string;
 }
 
-function formatPrice(price: number, currency: string): string {
-  if (!price || price === 0) return '-';
-  const symbols: Record<string, string> = {
-    USD: '$',
-    GBP: '£',
-    EUR: '€',
-    INR: '₹',
-    JPY: '¥',
-  };
-  return (symbols[currency] || currency + ' ') + price.toFixed(2);
-}
-
 function escapeCSV(val: string | number | boolean): string {
   if (val === null || val === undefined) return '';
   const str = String(val).replace(/"/g, '""');
@@ -208,7 +196,7 @@ export default function ResultsView({ books, pagesScraped, searchUrl }: ResultsV
         {/* Table Header */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: '130px 1fr 110px 140px 90px',
+          gridTemplateColumns: '130px 1fr 160px 90px',
           background: 'rgba(30,41,59,0.6)',
           fontSize: '14px',
           fontWeight: '600',
@@ -217,7 +205,6 @@ export default function ResultsView({ books, pagesScraped, searchUrl }: ResultsV
         }}>
           <div style={{ padding: '20px' }}>ASIN</div>
           <div style={{ padding: '20px' }}>Title</div>
-          <div style={{ padding: '20px' }}>Price</div>
           <div style={{ padding: '20px' }}>Rating</div>
           <div style={{ padding: '20px' }}>Link</div>
         </div>
@@ -242,7 +229,7 @@ export default function ResultsView({ books, pagesScraped, searchUrl }: ResultsV
                   key={virtualRow.key}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '130px 1fr 110px 140px 90px',
+                    gridTemplateColumns: '130px 1fr 160px 90px',
                     fontSize: '14px',
                     borderBottom: '1px solid rgba(51,65,85,0.3)',
                     background: isEven ? 'rgba(30,41,59,0.2)' : 'rgba(30,41,59,0.05)',
@@ -285,16 +272,6 @@ export default function ResultsView({ books, pagesScraped, searchUrl }: ResultsV
                     >
                       {book.title}
                     </span>
-                  </div>
-                  <div style={{
-                    padding: '20px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    color: '#4ade80',
-                    fontWeight: 'bold',
-                    fontSize: '16px'
-                  }}>
-                    {formatPrice(book.price, book.currency)}
                   </div>
                   <div style={{ padding: '20px', display: 'flex', alignItems: 'center' }}>
                     <div>
