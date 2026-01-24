@@ -28,16 +28,18 @@ function parseApifyItem(item: any): Book | null {
   let price = 0;
   let currency = 'USD';
 
-  // Try multiple price field names
-  const priceValue = item.price || item.productPrice || item.product_price ||
-    item.currentPrice || item.current_price || item.salePrice || item.sale_price;
+  // Try multiple price field names - filter out empty strings
+  const priceValue = [
+    item.price, item.productPrice, item.product_price,
+    item.currentPrice, item.current_price, item.salePrice, item.sale_price
+  ].find(v => v !== undefined && v !== null && v !== '');
 
   if (typeof priceValue === 'object' && priceValue !== null) {
     price = priceValue.value || priceValue.amount || 0;
     currency = priceValue.currency || priceValue.currencyCode || 'USD';
   } else if (typeof priceValue === 'number') {
     price = priceValue;
-  } else if (typeof priceValue === 'string') {
+  } else if (typeof priceValue === 'string' && priceValue.trim() !== '') {
     // Extract numeric value from string like "$19.99" or "19.99 USD"
     const priceMatch = priceValue.match(/[\d,.]+/);
     if (priceMatch) {
@@ -51,20 +53,23 @@ function parseApifyItem(item: any): Book | null {
     else if (priceValue.includes('¥')) currency = 'JPY';
   }
 
-  // Get rating - try multiple field names
-  let rating = item.rating || item.stars || item.productRating || item.product_rating ||
-    item.averageRating || item.average_rating || item.starRating || item.star_rating || 0;
+  // Get rating - try multiple field names (check for non-empty strings)
+  let rating = item.rating_stars || item.rating || item.stars || item.productRating ||
+    item.product_rating || item.averageRating || item.average_rating ||
+    item.starRating || item.star_rating || 0;
 
-  // Handle rating as string (e.g., "4.5 out of 5 stars")
-  if (typeof rating === 'string') {
+  // Handle rating as string (e.g., "4.5 out of 5 stars" or "4.5")
+  if (typeof rating === 'string' && rating.trim() !== '') {
     const ratingMatch = rating.match(/[\d.]+/);
     rating = ratingMatch ? parseFloat(ratingMatch[0]) : 0;
+  } else if (typeof rating === 'string') {
+    rating = 0;
   }
 
-  // Get review count - try multiple field names
-  let reviewsCount = item.reviewsCount || item.reviews_count || item.reviewCount ||
-    item.review_count || item.numberOfReviews || item.number_of_reviews ||
-    item.totalReviews || item.total_reviews || item.ratingCount || item.rating_count ||
+  // Get review count - try multiple field names (check for non-empty strings)
+  let reviewsCount = item.rating_count || item.reviewsCount || item.reviews_count ||
+    item.reviewCount || item.review_count || item.numberOfReviews || item.number_of_reviews ||
+    item.totalReviews || item.total_reviews || item.ratingCount ||
     item.ratingsCount || item.ratings_count || 0;
 
   // Handle review count as string (e.g., "1,234 reviews" or "1234")
@@ -101,13 +106,17 @@ function parseApifyItem(item: any): Book | null {
   const isAmazonsChoice = item.isAmazonsChoice || item.is_amazons_choice ||
     item.amazonsChoice || item.amazons_choice || item.amazonChoice || item.amazon_choice || false;
 
-  // Get manufacturer/brand
-  const manufacturer = item.brand || item.manufacturer || item.seller ||
-    item.brandName || item.brand_name || '';
+  // Get manufacturer/brand - filter out empty strings
+  const manufacturer = [
+    item.brand_name, item.brand, item.manufacturer, item.seller,
+    item.brandName, item.author
+  ].find(v => v && v.trim() !== '') || '';
 
-  // Get sales volume
-  const salesVolume = item.salesVolume || item.sales_volume || item.boughtCount ||
-    item.bought_count || item.soldCount || item.sold_count || '';
+  // Get sales volume - filter out empty strings
+  const salesVolume = [
+    item.recent_purchases, item.salesVolume, item.sales_volume,
+    item.boughtCount, item.bought_count, item.soldCount, item.sold_count
+  ].find(v => v && v.trim() !== '') || '';
 
   // Get original/strikethrough price
   let priceStrikethrough = 0;
