@@ -166,24 +166,25 @@ export default function Dashboard() {
       minHeight: '100vh',
       background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)'
     }}>
-      {/* Container with proper max-width and padding */}
+      {/* Container with responsive padding */}
       <div style={{
         maxWidth: '1280px',
         margin: '0 auto',
-        padding: '48px 64px'
+        padding: 'clamp(24px, 5vw, 48px) clamp(16px, 4vw, 64px)'
       }}>
         {/* Header */}
-        <header style={{ textAlign: 'center', marginBottom: '64px' }}>
+        <header style={{ textAlign: 'center', marginBottom: 'clamp(32px, 6vw, 64px)' }}>
           <div style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '20px',
-            marginBottom: '16px'
+            gap: 'clamp(12px, 2vw, 20px)',
+            marginBottom: '12px',
+            flexWrap: 'wrap'
           }}>
-            <span style={{ fontSize: '60px' }}>📚</span>
+            <span style={{ fontSize: 'clamp(40px, 8vw, 60px)' }}>📚</span>
             <h1 style={{
-              fontSize: '48px',
+              fontSize: 'clamp(28px, 6vw, 48px)',
               fontWeight: 'bold',
               background: 'linear-gradient(to right, #a78bfa, #818cf8, #60a5fa)',
               WebkitBackgroundClip: 'text',
@@ -193,13 +194,13 @@ export default function Dashboard() {
               Amazon Book Scraper
             </h1>
           </div>
-          <p style={{ color: '#94a3b8', fontSize: '18px', marginTop: '12px' }}>
+          <p style={{ color: '#94a3b8', fontSize: 'clamp(14px, 2vw, 18px)', marginTop: '8px' }}>
             Search and scrape book data from Amazon
           </p>
           <button
             onClick={handleLogout}
             style={{
-              marginTop: '24px',
+              marginTop: '20px',
               fontSize: '14px',
               color: '#64748b',
               background: 'none',
@@ -214,7 +215,7 @@ export default function Dashboard() {
         </header>
 
         {/* Main Content */}
-        <main style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+        <main style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 5vw, 48px)' }}>
           {/* Search Form - Always Visible */}
           <SearchForm onSubmit={handleScrape} isLoading={state === 'loading'} />
 
@@ -247,17 +248,17 @@ export default function Dashboard() {
               background: 'rgba(234, 179, 8, 0.1)',
               border: '1px solid rgba(234, 179, 8, 0.3)',
               borderRadius: '16px',
-              padding: '48px',
+              padding: 'clamp(32px, 5vw, 48px)',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '60px', marginBottom: '24px' }}>🔍</div>
-              <h3 style={{ fontSize: '24px', fontWeight: '600', color: '#facc15', marginBottom: '12px' }}>
+              <div style={{ fontSize: 'clamp(40px, 8vw, 60px)', marginBottom: '20px' }}>🔍</div>
+              <h3 style={{ fontSize: 'clamp(20px, 3vw, 24px)', fontWeight: '600', color: '#facc15', marginBottom: '12px' }}>
                 No Books Found
               </h3>
-              <p style={{ color: '#cbd5e1', fontSize: '18px' }}>
+              <p style={{ color: '#cbd5e1', fontSize: 'clamp(14px, 2vw, 18px)' }}>
                 The scraper completed but found no books matching your search criteria.
               </p>
-              <p style={{ color: '#94a3b8', marginTop: '12px' }}>
+              <p style={{ color: '#94a3b8', marginTop: '12px', fontSize: '14px' }}>
                 Try adjusting your search parameters or using different keywords.
               </p>
             </div>
@@ -266,12 +267,12 @@ export default function Dashboard() {
 
         {/* Footer */}
         <footer style={{
-          marginTop: '80px',
+          marginTop: 'clamp(48px, 8vw, 80px)',
           textAlign: 'center',
           borderTop: '1px solid rgba(255,255,255,0.1)',
-          paddingTop: '40px'
+          paddingTop: 'clamp(24px, 4vw, 40px)'
         }}>
-          <p style={{ color: '#64748b' }}>
+          <p style={{ color: '#64748b', fontSize: '14px' }}>
             Developed by{' '}
             <a
               href="https://github.com/shamikhjaved"
@@ -282,10 +283,10 @@ export default function Dashboard() {
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px'
+                gap: '6px'
               }}
             >
-              <svg style={{ width: '20px', height: '20px' }} fill="currentColor" viewBox="0 0 24 24">
+              <svg style={{ width: '18px', height: '18px' }} fill="currentColor" viewBox="0 0 24 24">
                 <path
                   fillRule="evenodd"
                   d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"

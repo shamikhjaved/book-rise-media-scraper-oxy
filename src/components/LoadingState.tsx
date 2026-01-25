@@ -17,19 +17,19 @@ export default function LoadingState({
       backdropFilter: 'blur(20px)',
       border: '1px solid rgba(255,255,255,0.1)',
       borderRadius: '16px',
-      padding: '48px'
+      padding: 'clamp(24px, 5vw, 48px)'
     }}>
       <div style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: '32px'
+        gap: 'clamp(20px, 4vw, 32px)'
       }}>
         {/* Spinner */}
         <div style={{
-          width: '96px',
-          height: '96px',
+          width: 'clamp(64px, 12vw, 96px)',
+          height: 'clamp(64px, 12vw, 96px)',
           border: '4px solid #334155',
           borderTopColor: '#a855f7',
           borderRadius: '50%',
@@ -38,10 +38,10 @@ export default function LoadingState({
 
         {/* Status Message */}
         <div style={{ textAlign: 'center' }}>
-          <h3 style={{ fontSize: '24px', fontWeight: '600', color: 'white', marginBottom: '8px' }}>
+          <h3 style={{ fontSize: 'clamp(20px, 3vw, 24px)', fontWeight: '600', color: 'white', marginBottom: '8px' }}>
             Scraping in Progress
           </h3>
-          <p style={{ color: '#94a3b8', fontSize: '18px' }}>
+          <p style={{ color: '#94a3b8', fontSize: 'clamp(14px, 2vw, 18px)' }}>
             Fetching book data from Amazon...
           </p>
         </div>
@@ -50,14 +50,16 @@ export default function LoadingState({
         <div style={{
           background: 'rgba(30,41,59,0.5)',
           borderRadius: '16px',
-          padding: '32px 48px',
-          border: '1px solid #334155'
+          padding: 'clamp(20px, 4vw, 32px) clamp(24px, 5vw, 48px)',
+          border: '1px solid #334155',
+          width: '100%',
+          maxWidth: '300px'
         }}>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '48px', fontWeight: 'bold', color: '#4ade80', marginBottom: '8px' }}>
+            <div style={{ fontSize: 'clamp(32px, 6vw, 48px)', fontWeight: 'bold', color: '#4ade80', marginBottom: '8px' }}>
               {itemCount.toLocaleString()}
             </div>
-            <div style={{ color: '#94a3b8', fontSize: '18px' }}>Books Found</div>
+            <div style={{ color: '#94a3b8', fontSize: 'clamp(14px, 2vw, 18px)' }}>Books Found</div>
           </div>
         </div>
 
@@ -69,14 +71,15 @@ export default function LoadingState({
               background: 'rgba(30,41,59,0.3)',
               borderRadius: '12px',
               padding: '16px',
-              border: '1px solid rgba(51,65,85,0.5)'
+              border: '1px solid rgba(51,65,85,0.5)',
+              overflowX: 'auto'
             }}>
               <a
                 href={searchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  fontSize: '14px',
+                  fontSize: '13px',
                   color: '#60a5fa',
                   wordBreak: 'break-all',
                   lineHeight: '1.6',
@@ -97,11 +100,12 @@ export default function LoadingState({
           <button
             onClick={onAbort}
             style={{
-              padding: '16px 32px',
+              padding: 'clamp(12px, 2vw, 16px) clamp(24px, 4vw, 32px)',
               background: 'rgba(239, 68, 68, 0.2)',
               border: '1px solid rgba(239, 68, 68, 0.5)',
               color: '#f87171',
               fontWeight: '600',
+              fontSize: 'clamp(14px, 2vw, 16px)',
               borderRadius: '12px',
               cursor: 'pointer',
               transition: 'all 0.2s'
